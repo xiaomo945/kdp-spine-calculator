@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KDP Spine, Cover Wrap &amp; PDF Bleed Calculator (Free 300-DPI SVG Blueprint)</title>
+  <meta name="description" content="Free offline Amazon KDP paperback spine width, 300-DPI full cover wrap calculator, SVG template generator, and PDF bleed rejection troubleshooter." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --bad: #be123c;
+      --bad-bg: #fff1f2;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 56px; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+    .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #99f6e4; }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.18; }
+    .lead { margin: 0 0 22px; color: var(--muted); max-width: 760px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; align-items: start; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--ink); }
+    input, select { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; background: #fff; color: var(--ink); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .metric { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
+    .metric span { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric strong { display: block; font-size: 17px; margin-top: 2px; color: var(--ink); }
+    .metric small { font-size: 12px; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 9px; font-weight: 700; font-size: 13.5px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+    .btn:hover { background: #f1f5f9; text-decoration: none; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .svg-box { margin-top: 14px; border: 1px dashed #cbd5e1; border-radius: 10px; background: #fff; padding: 10px; overflow: hidden; text-align: center; }
+    .svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .banner { margin-top: 18px; border-radius: 12px; padding: 15px 18px; border: 1px solid #99f6e4; background: var(--accent-soft); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .status { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; border: 1px solid var(--line); }
+    .status.ok { background: var(--ok-bg); color: var(--ok); border-color: #bbf7d0; }
+    .status.bad { background: var(--bad-bg); color: var(--bad); border-color: #fecdd3; }
+    .warn-note { font-size: 12.5px; padding: 8px 11px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); margin-top: 8px; border: 1px solid #fde68a; }
+    .tools-footer { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .mini-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .mini-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .mini-card p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="brand">KDP Cover &amp; Spine Preflight</span>
+        <span class="pill">100% Client-Side · MIT Open Source</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <a class="btn" href="https://github.com/xiaomo945/kdp-spine-calculator" target="_blank" rel="noopener noreferrer">GitHub &amp; CLI</a>
+        <a class="btn btn-primary" href="https://kdp.useaitools.net/" target="_blank" rel="noopener noreferrer">Fix Full PDFs Automatically →</a>
+      </div>
+    </header>
+
+    <h1>Amazon KDP Spine Width, 300-DPI Cover Wrap &amp; Bleed Checker</h1>
+    <p class="lead">
+      Calculate official paperback spine thickness, Canva/Photoshop 300-DPI wrap dimensions, alternating gutter margins, and downloadable SVG print templates — 100% locally in browser memory.
+    </p>
+
+    <div class="grid">
+      <section class="card" aria-label="Calculator Inputs">
+        <div class="field">
+          <label for="trimSelect">Trim Size Preset (inches)</label>
+          <select id="trimSelect">
+            <option value="6x9" selected>6" × 9" (Most Popular Novel / Non-Fiction)</option>
+            <option value="5.5x8.5">5.5" × 8.5" (Digest Trade)</option>
+            <option value="5x8">5" × 8" (Compact Fiction)</option>
+            <option value="5.25x8">5.25" × 8"</option>
+            <option value="7x10">7" × 10" (Workbooks &amp; Technical)</option>
+            <option value="8.5x11">8.5" × 11" (Low-Content / Coloring / Planners)</option>
+            <option value="8.5x8.5">8.5" × 8.5" (Square Picture Book)</option>
+            <option value="8.25x6">8.25" × 6" (Landscape)</option>
+            <option value="6.14x9.21">6.14" × 9.21"</option>
+            <option value="6.69x9.61">6.69" × 9.61"</option>
+            <option value="8.27x11.69">8.27" × 11.69" (A4 Equivalent)</option>
+            <option value="custom">Custom Trim Width × Height</option>
+          </select>
+        </div>
+
+        <div id="customRow" class="row2 field" style="display:none;">
+          <div>
+            <label for="customW">Custom Width (in)</label>
+            <input id="customW" type="number" step="0.01" min="4" max="12" value="6" />
+          </div>
+          <div>
+            <label for="customH">Custom Height (in)</label>
+            <input id="customH" type="number" step="0.01" min="6" max="12" value="9" />
+          </div>
+        </div>
+
+        <div class="row2 field">
+          <div>
+            <label for="pageCount">Total Page Count (24–828)</label>
+            <input id="pageCount" type="number" min="24" max="828" value="200" />
+          </div>
+          <div>
+            <label for="paperType">Interior Paper Stock</label>
+            <select id="paperType">
+              <option value="white">B&amp;W White (0.002252"/p)</option>
+              <option value="cream" selected>B&amp;W Cream (0.002500"/p)</option>
+              <option value="standard-color">Standard Color (0.002347"/p)</option>
+              <option value="premium-color">Premium Color (0.002347"/p)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bleedSelect">Interior Bleed Mode</label>
+          <select id="bleedSelect">
+            <option value="no">No Bleed (Text / Margins stay clear of edge)</option>
+            <option value="yes" selected>Full Bleed (+0.125" W, +0.250" H on Interior PDF)</option>
+          </select>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
+
+        <h2 style="font-size:16px;margin:0 0 8px;">Interior PDF Bleed Reject Checker</h2>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">
+          Enter your exported interior PDF page size (from Adobe Reader / Chrome / macOS Preview Inspector):
+        </p>
+        <div class="row2 field">
+          <div>
+            <label for="pdfW">Your PDF Width (in)</label>
+            <input id="pdfW" type="number" step="0.001" value="6.000" />
+          </div>
+          <div>
+            <label for="pdfH">Your PDF Height (in)</label>
+            <input id="pdfH" type="number" step="0.001" value="9.000" />
+          </div>
+        </div>
+        <button id="btnAuditPdf" type="button" class="btn btn-primary" style="width:100%;">Audit PDF Page Size</button>
+        <div id="auditResult" class="status" role="status" aria-live="polite" style="display:none;"></div>
+      </section>
+
+      <section class="card" aria-label="Exact KDP Specs & Cover Template">
+        <div class="metrics">
+          <div class="metric">
+            <span>Cover Wrap (300 DPI)</span>
+            <strong id="outPx">—</strong>
+            <small id="outWrapIn">—</small>
+          </div>
+          <div class="metric">
+            <span>Spine Width</span>
+            <strong id="outSpine">—</strong>
+            <small id="outSpineNote">—</small>
+          </div>
+          <div class="metric">
+            <span>Required Interior PDF</span>
+            <strong id="outIntIn">—</strong>
+            <small id="outIntPt">—</small>
+          </div>
+          <div class="metric">
+            <span>Min Inside Gutter</span>
+            <strong id="outGutter">—</strong>
+            <small id="outOutside">—</small>
+          </div>
+        </div>
+
+        <div id="spineWarning" class="warn-note" style="display:none;"></div>
+
+        <div class="btn-row">
+          <button id="btnCopyCanva" type="button" class="btn btn-primary">Copy Canva 300-DPI Size</button>
+          <button id="btnDownloadSvg" type="button" class="btn">Download SVG Cover Guide</button>
+          <button id="btnCopyJson" type="button" class="btn">Copy Spec JSON</button>
+        </div>
+        <div id="copyFeedback" style="font-size:12.5px;color:var(--ok);margin-top:6px;min-height:18px;"></div>
+
+        <div id="svgPreview" class="svg-box" aria-label="Live Cover Wrap Blueprint Preview"></div>
+      </section>
+    </div>
+
+    <div class="banner">
+      <div>
+        <strong style="font-size:15.5px;">Rejected by KDP for Margin, Bleed, or Odd/Even Gutter Shift?</strong>
+        <p style="margin:3px 0 0;font-size:13.5px;color:var(--muted);">
+          Don't rebuild your Word/Canva manuscript from scratch. Fix <code>MediaBox / TrimBox / BleedBox</code> and mirror odd/even gutter offsets locally in your browser (free 3-page test).
+        </p>
+      </div>
+      <a class="btn btn-primary" href="https://kdp.useaitools.net/" target="_blank" rel="noopener noreferrer">Open KDP PDF Auto-Fixer →</a>
+    </div>
+
+    <div class="tools-footer">
+      <div class="mini-card">
+        <h3>PodProfit &amp; Resize Guard</h3>
+        <p>Official free Chrome extension: true Etsy/Printful margin calculator + offline 300-DPI PNG (<code>pHYs</code>) artwork resizer.</p>
+        <a href="https://chromewebstore.google.com/detail/eenoeaknlidiefhnhkejkbecoekdgooe" target="_blank" rel="noopener noreferrer">Add to Chrome — Free ↗</a>
+      </div>
+      <div class="mini-card">
+        <h3>PromptPort Exporter</h3>
+        <p>Export ChatGPT, Claude &amp; Gemini chats into clean GitHub Markdown, Obsidian YAML &amp; print-ready PDF specs.</p>
+        <a href="https://useaitools.me/promptport/" target="_blank" rel="noopener noreferrer">Explore PromptPort →</a>
+      </div>
+      <div class="mini-card">
+        <h3>UseAITools Calculators</h3>
+        <p>12 zero-login browser utilities (AI token estimator, AdSense RPM, Etsy profit, JSON/CSV) + 1,299 reviewed AI tools.</p>
+        <a href="https://useaitools.me/tools/kdp-spine-bleed-calculator/" target="_blank" rel="noopener noreferrer">Open UseAITools Studio →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PAPER = { white: 0.002252, cream: 0.0025, 'standard-color': 0.002347, 'premium-color': 0.002347 };
+      const el = (id) => document.getElementById(id);
+
+      function minGutter(p) {
+        if (p <= 150) return 0.375;
+        if (p <= 300) return 0.500;
+        if (p <= 500) return 0.625;
+        if (p <= 700) return 0.750;
+        return 0.875;
+      }
+
+      function getTrim() {
+        const val = el('trimSelect').value;
+        el('customRow').style.display = val === 'custom' ? 'grid' : 'none';
+        if (val === 'custom') {
+          return [Math.max(4, parseFloat(el('customW').value) || 6), Math.max(5, parseFloat(el('customH').value) || 9)];
+        }
+        const parts = val.split('x');
+        return [parseFloat(parts[0]), parseFloat(parts[1])];
+      }
+
+      function computeSpec() {
+        const [tw, th] = getTrim();
+        let pages = parseInt(el('pageCount').value, 10) || 200;
+        pages = Math.min(828, Math.max(24, pages));
+        const paper = el('paperType').value;
+        const bleed = el('bleedSelect').value === 'yes';
+        const spine = pages * PAPER[paper];
+        const coverW = 0.125 + tw + spine + tw + 0.125;
+        const coverH = 0.125 + th + 0.125;
+        const pxW = Math.round(coverW * 300);
+        const pxH = Math.round(coverH * 300);
+        const intW = tw + (bleed ? 0.125 : 0);
+        const intH = th + (bleed ? 0.250 : 0);
+        return {
+          tw, th, pages, paper, bleed, spine,
+          coverW, coverH, pxW, pxH, intW, intH,
+          intWPt: intW * 72, intHPt: intH * 72,
+          gutter: minGutter(pages),
+          outsideMin: bleed ? 0.375 : 0.250,
+          spineTextAllowed: pages >= 79
+        };
+      }
+
+      function buildSvg(s) {
+        const dpi = 96;
+        const w = s.coverW * dpi, h = s.coverH * dpi, b = 0.125 * dpi;
+        const tw = s.tw * dpi, th = s.th * dpi, sp = s.spine * dpi;
+        const sx = b + tw, fx = sx + sp;
+        const bx = sx - (0.25 + 2.0) * dpi, by = b + th - (0.25 + 1.2) * dpi;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${s.coverW.toFixed(3)}in" height="${s.coverH.toFixed(3)}in" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}">
+          <rect x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+          <rect x="${b.toFixed(1)}" y="${b.toFixed(1)}" width="${(w - 2 * b).toFixed(1)}" height="${th.toFixed(1)}" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="6,4" />
+          <rect x="${sx.toFixed(1)}" y="${b.toFixed(1)}" width="${sp.toFixed(1)}" height="${th.toFixed(1)}" fill="#e2e8f0" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,4" />
+          <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${(2.0 * dpi).toFixed(1)}" height="${(1.2 * dpi).toFixed(1)}" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+          <text x="${(bx + dpi).toFixed(1)}" y="${(by + 0.6 * dpi + 4).toFixed(1)}" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#854d0e">ISBN BARCODE (2"×1.2")</text>
+          <text x="${(b + tw / 2).toFixed(1)}" y="46" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">BACK COVER</text>
+          <text x="${(fx + tw / 2).toFixed(1)}" y="46" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">FRONT COVER</text>
+          <text x="${(sx + sp / 2).toFixed(1)}" y="${(h / 2).toFixed(1)}" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#1d4ed8" transform="rotate(-90 ${(sx + sp / 2).toFixed(1)} ${(h / 2).toFixed(1)})">SPINE ${s.spine.toFixed(3)}"</text>
+          <text x="${(w / 2).toFixed(1)}" y="${(h - 18).toFixed(1)}" font-family="monospace" font-size="11" text-anchor="middle" fill="#be123c">${s.coverW.toFixed(3)}" × ${s.coverH.toFixed(3)}" (${s.pxW}×${s.pxH} px @ 300 DPI) | BLEED 0.125"</text>
+        </svg>`;
+      }
+
+      let current = null;
+      function updateUI() {
+        current = computeSpec();
+        el('outPx').textContent = `${current.pxW} × ${current.pxH} px`;
+        el('outWrapIn').textContent = `${current.coverW.toFixed(3)}" × ${current.coverH.toFixed(3)}" (${(current.coverW * 25.4).toFixed(1)} × ${(current.coverH * 25.4).toFixed(1)} mm)`;
+        el('outSpine').textContent = `${current.spine.toFixed(4)}" (${(current.spine * 25.4).toFixed(2)} mm)`;
+        el('outSpineNote').textContent = current.spineTextAllowed ? 'Spine text allowed (>=79 pages)' : 'No spine text (<79 pages)';
+        el('outIntIn').textContent = `${current.intW.toFixed(3)}" × ${current.intH.toFixed(3)}"`;
+        el('outIntPt').textContent = `${current.intWPt.toFixed(1)} × ${current.intHPt.toFixed(1)} pt`;
+        el('outGutter').textContent = `${current.gutter.toFixed(3)}" (${(current.gutter * 25.4).toFixed(1)} mm)`;
+        el('outOutside').textContent = `Min top/bottom/outside: ${current.outsideMin.toFixed(3)}"`;
+        el('spineWarning').style.display = current.spineTextAllowed ? 'none' : 'block';
+        if (!current.spineTextAllowed) {
+          el('spineWarning').textContent = 'Note: Books under 79 pages have a narrow spine; Amazon KDP rejects text printed on the spine.';
+        }
+        el('svgPreview').innerHTML = buildSvg(current);
+      }
+
+      function auditPdf() {
+        const s = computeSpec();
+        const aw = parseFloat(el('pdfW').value) || 0;
+        const ah = parseFloat(el('pdfH').value) || 0;
+        const dw = aw - s.intW;
+        const dh = ah - s.intH;
+        const box = el('auditResult');
+        box.style.display = 'block';
+        if (Math.abs(dw) <= 0.02 && Math.abs(dh) <= 0.02) {
+          box.className = 'status ok';
+          box.innerHTML = `<strong>PASS:</strong> Your PDF size (${aw.toFixed(3)}" × ${ah.toFixed(3)}") matches KDP ${s.tw}"×${s.th}" (${s.bleed ? 'Full Bleed' : 'No Bleed'}) specs.`;
+        } else {
+          box.className = 'status bad';
+          const missingBleed = s.bleed && Math.abs(aw - s.tw) <= 0.02 && Math.abs(ah - s.th) <= 0.02;
+          box.innerHTML = missingBleed
+            ? `<strong>FAIL (Missing KDP Bleed):</strong> Your PDF is exact trim (${aw.toFixed(3)}" × ${ah.toFixed(3)}"). KDP Full-Bleed requires <strong>${s.intW.toFixed(3)}" × ${s.intH.toFixed(3)}"</strong> (+0.125" W, +0.250" H). <a href="https://kdp.useaitools.net/" target="_blank" rel="noopener noreferrer">Fix all pages locally in browser →</a>`
+            : `<strong>FAIL (Size Mismatch):</strong> Expected <strong>${s.intW.toFixed(3)}" × ${s.intH.toFixed(3)}"</strong>, got ${aw.toFixed(3)}" × ${ah.toFixed(3)}" (delta ${dw >= 0 ? '+' : ''}${dw.toFixed(3)}", ${dh >= 0 ? '+' : ''}${dh.toFixed(3)}"). <a href="https://kdp.useaitools.net/" target="_blank" rel="noopener noreferrer">Auto-repair page boxes →</a>`;
+        }
+      }
+
+      ['trimSelect', 'customW', 'customH', 'pageCount', 'paperType', 'bleedSelect'].forEach((id) => {
+        el(id).addEventListener('input', updateUI);
+        el(id).addEventListener('change', updateUI);
+      });
+      el('btnAuditPdf').addEventListener('click', auditPdf);
+      el('btnCopyCanva').addEventListener('click', async () => {
+        const txt = `${current.pxW} x ${current.pxH} px (${current.coverW.toFixed(3)} x ${current.coverH.toFixed(3)} in @ 300 DPI)`;
+        try { await navigator.clipboard.writeText(txt); } catch (e) {}
+        el('copyFeedback').textContent = `Copied Canva/Photoshop size: ${txt}`;
+      });
+      el('btnCopyJson').addEventListener('click', async () => {
+        const payload = JSON.stringify(current, null, 2);
+        try { await navigator.clipboard.writeText(payload); } catch (e) {}
+        el('copyFeedback').textContent = 'Copied full KDP dimension spec JSON.';
+      });
+      el('btnDownloadSvg').addEventListener('click', () => {
+        const blob = new Blob([buildSvg(current)], { type: 'image/svg+xml' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `kdp-cover-wrap-${current.tw}x${current.th}-${current.pages}p-${current.paper}.svg`;
+        a.click();
+        URL.revokeObjectURL(url);
+        el('copyFeedback').textContent = `Downloaded ${a.download}`;
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
