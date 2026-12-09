@@ -5,7 +5,7 @@ Zero-dependency CLI (`kdp_calc.py`) and offline interactive web tool (`docs/inde
 - **Interactive Web Blueprint (Client-Side)**: [Open Live Micro-Tool](https://kdp-spine-calc.pages.dev/)
 - **Automated Full-Book PDF Auto-Fixer GUI**: Need to fix existing rejected PDF manuscripts (`MediaBox / TrimBox / BleedBox` + mirrored odd/even gutter shift)? Try **[KDP Preflight & Bleed Auto-Fixer](https://kdp.useaitools.net/)** (browser-local, free 3-page preview; optional Pro `$7.99/mo` or `$29` lifetime).
 - **300-DPI PNG / Etsy Margin Extension**: **[PodProfit & Resize Guard on Chrome Web Store](https://chromewebstore.google.com/detail/eenoeaknlidiefhnhkejkbecoekdgooe)** (Free Chrome MV3 extension).
-- **More Free Client-Side Utilities**: [UseAITools KDP & Bleed Calculator](https://useaitools.me/tools/kdp-spine-bleed-calculator/) · [PromptPort Chat-to-Markdown](https://useaitools.me/promptport/)
+- **More Free Client-Side & Compliance Utilities**: [UseAITools KDP & Bleed Calculator](https://useaitools.me/tools/kdp-spine-bleed-calculator/) · [EU GPSR Label Generator](https://useaitools.me/tools/eu-gpsr-label-generator/) · [EU AI Act Article 50 Provenance Inspector](https://useaiimage.com/article-50-ai-provenance/) · [PromptPort Chat-to-Markdown](https://useaitools.me/promptport/) · [GEO & Article 50 Micro-API](https://github.com/xiaomo945/kdp-geo-micro-api) · [WordPress `/llms.txt` Plugin](https://github.com/xiaomo945/useaitools-llms-txt-geo)
 
 ---
 
